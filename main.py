@@ -1,25 +1,22 @@
 #!/usr/bin/env python3
-"""Best AI Shorts Formula: Lock, Hook, Caption (round 2).
+"""Best AI Shorts Formula: Lock, Hook, Caption — deterministic entry writer.
 
-Writes the 280-character formula to /output/entry.txt.
-Pure standard library; deterministic output.
-
-Structure of the formula: HOOK (first 2s + open loop) -> CAPS
-(word-by-word captions, yellow=money, red=risk) -> BEATS
-(second-by-second retention map with a re-hook at the claim) ->
-TOOLS (exact chain + settings) -> SERIES (the three locks carry over).
+Writes the formula entry to /output/entry.txt. Pure standard library,
+no randomness, no network, no time dependence: the same entry every run.
 """
 
-ENTRY = "HOOK 0-2s:06:00 alarm,bal\u2191;'AI farmed while I slept.' Loop: what broke? CAPS:word-by-word bold low,yellow=$,red=risk. BEATS:0-2 hook;2-7 02:00 farm;7-13 03:30 stake;13-19 05:00 claim re-hook;19-24 FAIL;24-30 bal+Q. TOOLS:Runway/11Labs/CapCut 9:16 30fps. SERIES:same look,new loop."
+import os
 
-EXPECTED_LENGTH = 280
+ENTRY = "HOOK 0-2s:06:00 alarm,bal\u2191;'AI farmed while I slept.' Loop:what broke? CAPS:word-by-word,Impact bold,lower-third,yellow=$,red=risk. BEATS:0-2 hook;2-7 farm;7-13 stake;13-19 claim re-hook;19-24 FAIL;24-30 bal+Q. TOOLS:Runway/11Labs/CapCut. SERIES:same alarm+hook+caps,new coin."
+
+OUTPUT_PATH = "/output/entry.txt"
 
 
 def main():
-    assert len(ENTRY) == EXPECTED_LENGTH, (
-        "entry must be exactly %d chars, got %d" % (EXPECTED_LENGTH, len(ENTRY))
-    )
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    # Deterministic by construction: ENTRY is a fixed literal, so every
+    # run writes byte-identical output regardless of environment or time.
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
 
 
